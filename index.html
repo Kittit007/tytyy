@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSwap - ตลาดของมือสองรักษ์โลก</title>
+  <style>
+    :root {
+      --green-900: #1b5e20;
+      --green-800: #2e7d32;
+      --green-600: #43a047;
+      --green-400: #66bb6a;
+      --green-200: #c8e6c9;
+      --green-100: #e8f5e9;
+      --green-050: #f4f9f4;
+      --amber: #ffd54f;
+      --red: #e53935;
+      --blue: #1e88e5;
+      --orange: #fb8c00;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --card: #ffffff;
+      --border: #d9e8dc;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(27, 94, 32, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Sans Thai", sans-serif;
+      background: var(--green-050);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    /* Top AppBar */
+    .appbar {
+      background: var(--green-800);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .appbar-top {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .appbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover, .icon-btn.active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .pts-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+    }
+
+    .pts-badge span {
+      color: var(--amber);
+    }
+
+    /* Search & Sort */
+    .search-row {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sort-select {
+      border: none;
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Banner */
+    .eco-banner {
+      background: linear-gradient(120deg, var(--green-800), var(--green-400));
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .eco-banner h2 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .eco-banner p {
+      font-size: 0.84rem;
+      opacity: 0.92;
+    }
+
+    .eco-stats-mini {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 8px 12px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 88px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .mini-stat small {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    /* Category Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: #fff;
+      color: var(--green-900);
+      border: 1px solid var(--green-200);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--green-800);
+      color: #fff;
+      border-color: var(--green-800);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .thumb-box {
+      position: relative;
+      height: 155px;
+      background: var(--green-100);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-placeholder {
+      font-size: 2.6rem;
+      color: var(--green-600);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .cat-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .owner-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(27, 94, 32, 0.92);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding-top: 8px;
+      cursor: pointer;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .card-price {
+      color: var(--green-800);
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-top: 5px;
+    }
+
+    .eco-pill {
+      display: inline-block;
+      background: var(--green-200);
+      color: var(--green-900);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--green-800);
+      color: #fff;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--green-800);
+      border: 1.5px solid var(--green-800);
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 78px;
+      background: var(--green-800);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+      cursor: pointer;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.2rem;
+      padding: 2px 14px;
+      border-radius: 999px;
+    }
+
+    .nav-item.active {
+      color: var(--green-900);
+    }
+
+    .nav-item.active .nav-icon {
+      background: var(--green-200);
+    }
+
+    /* Sections & Cards */
+    .panel-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--green-200);
+      background: #fff;
+      color: var(--green-900);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--green-800);
+      color: #fff;
+      border-color: var(--green-800);
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .st-pending_shipment {
+      background: #fff3e0;
+      color: var(--orange);
+    }
+
+    .st-shipped {
+      background: #e3f2fd;
+      color: var(--blue);
+    }
+
+    .st-completed {
+      background: var(--green-100);
+      color: var(--green-800);
+    }
+
+    .st-cancelled {
+      background: #ffebee;
+      color: var(--red);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--green-900);
+    }
+
+    .close-btn {
+      background: var(--green-100);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #b7d7bc;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green-800);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chat-box {
+      background: var(--green-050);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 78%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+    }
+
+    .msg-me {
+      align-self: flex-end;
+      background: var(--green-800);
+      color: #fff;
+    }
+
+    .msg-other {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .offer-tag {
+      background: rgba(255, 213, 79, 0.28);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--green-800);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green-900);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 70;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-top">
+      <div class="brand">
+        <span>🌿</span>
+        <span>EcoSwap Market</span>
+      </div>
+      <div class="appbar-actions">
+        <button class="icon-btn" id="wishlistFilterBtn" onclick="toggleWishlistFilter()" title="รายการโปรด">
+          <span id="wishlistHeart">🤍</span>
+          <span>ถูกใจ</span>
+        </button>
+        <div class="pts-badge">
+          <span>★</span>
+          <span id="headerPoints">0 pts</span>
+        </div>
+      </div>
+    </div>
+    <div class="search-row" id="marketSearchBar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ค้นหาสินค้ามือสอง หมวดหมู่ หรือผู้ขาย..."
+        oninput="renderMarket()"
+      />
+      <select id="sortSelect" class="sort-select" onchange="renderMarket()">
+        <option value="newest">ใหม่ล่าสุด</option>
+        <option value="price_asc">ราคา: ต่ำ-สูง</option>
+        <option value="price_desc">ราคา: สูง-ต่ำ</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 0: MARKET -->
+    <section id="tab-market">
+      <div class="eco-banner">
+        <div>
+          <h2 id="bannerGreeting">สวัสดี, นักช้อปรักษ์โลก 🌱</h2>
+          <p>ทุกการส่งต่อช่วยลดขยะและยืดอายุการใช้งานของสิ่งของ • ลงขายรับ +5 pts ซื้อรับ +10 pts</p>
+        </div>
+        <div class="eco-stats-mini">
+          <div class="mini-stat">
+            <strong id="bannerCarbon">0.0 kg</strong>
+            <small>ลดคาร์บอนรวม</small>
+          </div>
+          <div class="mini-stat">
+            <strong id="bannerAvailableCount">0</strong>
+            <small>สินค้าพร้อมส่ง</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="categoryChips"></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- TAB 1: CHAT -->
+    <section id="tab-chat" style="display: none;">
+      <div id="chatRoomsContainer"></div>
+    </section>
+
+    <!-- TAB 2: ORDERS -->
+    <section id="tab-orders" style="display: none;">
+      <div class="tabs">
+        <button class="tab-btn active" id="orderTabBuyer" onclick="switchOrderRole('buyer')">
+          ประวัติการซื้อ (ผู้ซื้อ)
+        </button>
+        <button class="tab-btn" id="orderTabSeller" onclick="switchOrderRole('seller')">
+          รายการที่ขายได้ (ผู้ขาย)
+        </button>
+      </div>
+      <div id="ordersContainer"></div>
+    </section>
+
+    <!-- TAB 3: PROFILE -->
+    <section id="tab-profile" style="display: none;">
+      <div id="profileContainer"></div>
+    </section>
+  </main>
+
+  <button class="fab" onclick="openAddProductModal()">
+    <span>＋</span>
+    <span>ลงขายของมือสอง</span>
+  </button>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-0" onclick="switchTab(0)">
+      <span class="nav-icon">🏪</span>
+      <span>ตลาดสินค้า</span>
+    </button>
+    <button class="nav-item" id="nav-1" onclick="switchTab(1)">
+      <span class="nav-icon">💬</span>
+      <span>แชทต่อรอง</span>
+    </button>
+    <button class="nav-item" id="nav-2" onclick="switchTab(2)">
+      <span class="nav-icon">🧾</span>
+      <span>คำสั่งซื้อ</span>
+    </button>
+    <button class="nav-item" id="nav-3" onclick="switchTab(3)">
+      <span class="nav-icon">👤</span>
+      <span>บัญชีของฉัน</span>
+    </button>
+  </nav>
+
+  <!-- MODAL CONTAINER -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CATEGORIES = [
+      "ทั้งหมด",
+      "ทั่วไป",
+      "ยานพาหนะ",
+      "หนังสือ",
+      "แฟชั่น",
+      "ของแต่งบ้าน",
+      "อิเล็กทรอนิกส์",
+    ];
+
+    const ADD_CATEGORIES = CATEGORIES.slice(1);
+
+    const INITIAL_STATE = {
+      user: {
+        uid: "user-eco-01",
+        name: "กิตติกร รักษ์โลก",
+        email: "eco.member@ecoswap.app",
+        phone: "081-234-5678",
+        address: "123 ถนนนางรอง อ.นางรอง จ.บุรีรัมย์ 31110",
+        ecoPoints: 25,
+        totalCarbonSaved: 4.5,
+        wishlist: ["prod-2"],
+      },
+      products: [
+        {
+          id: "prod-1",
+          title: "จักรยานพับได้ 6 เกียร์ สภาพพร้อมปั่น",
+          description: "ใช้งานน้อย เก็บในบ้านตลอด พับใส่ท้ายรถเก๋งได้สบาย เบรกและเกียร์นุ่ม",
+          price: 2800,
+          condition: "สภาพ 92%",
+          category: "ยานพาหนะ",
+          imageUrl: "",
+          sellerId: "seller-green-02",
+          sellerName: "ปั่นรักษ์โลก Shop",
+          carbonSavedKg: 8.5,
+          status: "available",
+          buyerId: null,
+          buyerName: null,
+          createdAt: Date.now() - 1000 * 60 * 45,
+        },
+        {
+          id: "prod-2",
+          title: "ชุดหนังสือออกแบบ UX/UI & Flutter มือสอง",
+          description: "เนื้อหาครบถ้วน ไม่มีรอยขีดเขียน ปกหุ้มพลาสติกใสอย่างดี",
+          price: 450,
+          condition: "สภาพ 95%",
+          category: "หนังสือ",
+          imageUrl: "",
+          sellerId: "seller-book-03",
+          sellerName: "มุมหนังสือรีไซเคิล",
+          carbonSavedKg: 2.2,
+          status: "available",
+          buyerId: null,
+          buyerName: null,
+          createdAt: Date.now() - 1000 * 60 * 120,
+        },
+        {
+          id: "prod-3",
+          title: "โคมไฟตั้งโต๊ะมินิมอล หลอด LED ประหยัดไฟ",
+          description: "ปรับความสว่างได้ 3 ระดับ แสงถนอมสายตา แถมสายชาร์จให้พร้อม",
+          price: 290,
+          condition: "สภาพ 90%",
+          category: "ของแต่งบ้าน",
+          imageUrl: "",
+          sellerId: "user-eco-01",
+          sellerName: "กิตติกร รักษ์โลก",
+          carbonSavedKg: 1.8,
+          status: "available",
+          buyerId: null,
+          buyerName: null,
+          createdAt: Date.now() - 1000 * 60 * 200,
+        },
+        {
+          id: "prod-4",
+          title: "คีย์บอร์ดไร้สาย Blue Switch ใช้งานปกติ",
+          description: "พิมพ์สนุก เชื่อมต่อได้ทั้ง Bluetooth และ USB แบตอึด",
+          price: 790,
+          condition: "สภาพ 88%",
+          category: "อิเล็กทรอนิกส์",
+          imageUrl: "",
+          sellerId: "seller-tech-04",
+          sellerName: "TechSecondhand",
+          carbonSavedKg: 3.4,
+          status: "available",
+          buyerId: null,
+          buyerName: null,
+          createdAt: Date.now() - 1000 * 60 * 310,
+        },
+      ],
+      orders: [
+        {
+          id: "ord-1001",
+          productId: "prod-old-1",
+          productTitle: "กระเป๋าผ้าแคนวาสสกรีนลายรักษ์โลก",
+          price: 180,
+          shippingFee: 0,
+          totalAmount: 180,
+          carbonSavedKg: 1.5,
+          buyerId: "user-eco-01",
+          buyerName: "กิตติกร รักษ์โลก",
+          sellerId: "seller-green-02",
+          sellerName: "ปั่นรักษ์โลก Shop",
+          shippingAddress: "นัดรับสินค้าด้วยตนเอง (Self Pick-up)",
+          phone: "081-234-5678",
+          paymentMethod: "PromptPay QR",
+          status: "shipped",
+          trackingNumber: "TH88291045",
+          createdAt: Date.now() - 1000 * 60 * 60 * 24,
+        },
+      ],
+      chats: [
+        {
+          id: "prod-1_user-eco-01",
+          productId: "prod-1",
+          productTitle: "จักรยานพับได้ 6 เกียร์ สภาพพร้อมปั่น",
+          productPrice: 2800,
+          otherUserName: "ปั่นรักษ์โลก Shop",
+          lastMessage: "สวัสดีครับ สอบถามเรื่องจักรยานพับได้ครับ",
+          messages: [
+            {
+              sender: "other",
+              text: "สวัสดีครับ สนใจจักรยานพับได้สอบถามได้เลยนะครับ รถสภาพพร้อมใช้งานครับ",
+              offerPrice: null,
+            },
+            {
+              sender: "me",
+              text: "สวัสดีครับ สอบถามเรื่องจักรยานพับได้ครับ",
+              offerPrice: null,
+            },
+          ],
+        },
+      ],
+    };
+
+    let state = loadState();
+    let activeTab = 0;
+    let selectedCategory = "ทั้งหมด";
+    let onlyWishlist = false;
+    let orderRole = "buyer";
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("ecoswap_html_state_v1");
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(INITIAL_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("ecoswap_html_state_v1", JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(INITIAL_STATE));
+      saveState();
+      showToast("รีเซ็ตข้อมูลตัวอย่างเรียบร้อยแล้ว 🌱");
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(index) {
+      activeTab = index;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`tab-${i}`).style.display = i === index ? "block" : "none";
+        document.getElementById(`nav-${i}`).classList.toggle("active", i === index);
+      }
+      document.getElementById("marketSearchBar").style.display = index === 0 ? "flex" : "none";
+      document.getElementById("wishlistFilterBtn").style.display = index === 0 ? "inline-flex" : "none";
+      renderAll();
+    }
+
+    function toggleWishlistFilter() {
+      onlyWishlist = !onlyWishlist;
+      document.getElementById("wishlistFilterBtn").classList.toggle("active", onlyWishlist);
+      document.getElementById("wishlistHeart").textContent = onlyWishlist ? "❤️" : "🤍";
+      renderMarket();
+    }
+
+    function toggleWishlistItem(productId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.user.wishlist.indexOf(productId);
+      if (idx >= 0) {
+        state.user.wishlist.splice(idx, 1);
+        showToast("นำออกจากรายการโปรดแล้ว");
+      } else {
+        state.user.wishlist.push(productId);
+        showToast("บันทึกลงรายการโปรดแล้ว ❤️");
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderHeaderAndBanner() {
+      document.getElementById("headerPoints").textContent = `${state.user.ecoPoints} pts`;
+      document.getElementById("bannerGreeting").textContent = `สวัสดี, ${state.user.name} 🌱`;
+      document.getElementById("bannerCarbon").textContent = `${Number(state.user.totalCarbonSaved || 0).toFixed(1)} kg`;
+      const availCount = state.products.filter((p) => p.status === "available").length;
+      document.getElementById("bannerAvailableCount").textContent = `${availCount}`;
+    }
+
+    function renderCategoryChips() {
+      const wrap = document.getElementById("categoryChips");
+      wrap.innerHTML = CATEGORIES.map(
+        (cat) => `
+          <button
+            class="chip ${selectedCategory === cat ? "active" : ""}"
+            onclick="selectCategory('${escapeHtml(cat)}')"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `
+      ).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryChips();
+      renderMarket();
+    }
+
+    function renderMarket() {
+      renderHeaderAndBanner();
+      renderCategoryChips();
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("productGrid");
+
+      let list = state.products.filter((p) => p.status === "available");
+
+      if (selectedCategory !== "ทั้งหมด") {
+        list = list.filter((p) => p.category === selectedCategory);
+      }
+      if (onlyWishlist) {
+        list = list.filter((p) => state.user.wishlist.includes(p.id));
+      }
+      if (q) {
+        list = list.filter(
+          (p) =>
+            p.title.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.sellerName.toLowerCase().includes(q)
+        );
+      }
+
+      if (sortBy === "price_asc") {
+        list.sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price_desc") {
+        list.sort((a, b) => b.price - a.price);
+      } else {
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div style="font-size: 3rem;">🌱</div>
+            <p style="margin-top: 8px; font-weight: 600;">
+              ${
+                onlyWishlist
+                  ? "ยังไม่มีสินค้าในรายการโปรดของคุณ"
+                  : "ไม่พบสินค้าที่ตรงกับเงื่อนไข ลองเปลี่ยนคำค้นหาหรือกดลงขายชิ้นแรกเลย!"
+              }
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((item) => {
+          const isOwner = item.sellerId === state.user.uid;
+          const isLiked = state.user.wishlist.includes(item.id);
+          const ecoText = `ลดคาร์บอน ${Number(item.carbonSavedKg || 1).toFixed(1)} kg CO2e`;
+
+          return `
+            <div class="card">
+              <div>
+                <div class="thumb-box" onclick="openProductDetail('${item.id}')">
+                  ${
+                    item.imageUrl
+                      ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="thumb-placeholder" style="display:none;">🛍️</span>`
+                      : `<span class="thumb-placeholder">🛍️</span>`
+                  }
+                  ${isOwner ? `<span class="owner-tag">ร้านของคุณ</span>` : ""}
+                  <button class="fav-btn" onclick="toggleWishlistItem('${item.id}', event)" title="ถูกใจ">
+                    ${isLiked ? "❤️" : "🤍"}
+                  </button>
+                  <span class="cat-tag">${escapeHtml(item.category)}</span>
+                </div>
+                <div class="card-body" onclick="openProductDetail('${item.id}')">
+                  <div class="card-title">${escapeHtml(item.title)}</div>
+                  <div class="card-meta">โดย ${escapeHtml(item.sellerName)} • ${escapeHtml(item.condition)}</div>
+                  <div class="card-price">฿${Number(item.price).toLocaleString("th-TH", { maximumFractionDigits: 0 })}</div>
+                  <span class="eco-pill">${escapeHtml(ecoText)}</span>
+                </div>
+              </div>
+              ${
+                isOwner
+                  ? `<button class="btn btn-outline" onclick="openProductDetail('${item.id}')">จัดการสินค้า</button>`
+                  : `<button class="btn btn-primary" onclick="openCheckoutModal('${item.id}')">🛒 ซื้อเลย</button>`
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openModal(html) {
+      document.getElementById("modalBox").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    }
+
+    function openAddProductModal() {
+      openModal(`
+        <div class="modal-header">
+          <div class="modal-title">ลงขายของมือสอง 🌱</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitAddProduct(event)">
+          <div class="form-group">
+            <label>ชื่อสินค้า *</label>
+            <input type="text" id="addTitle" class="form-control" required placeholder="เช่น เก้าอี้สำนักงานมือสอง" />
+          </div>
+          <div class="form-group">
+            <label>รายละเอียดสินค้า</label>
+            <textarea id="addDesc" rows="2" class="form-control" placeholder="บอกสภาพ ตำหนิ หรืออุปกรณ์ที่มีให้"></textarea>
+          </div>
+          <div class="form-group">
+            <label>ราคา (บาท) *</label>
+            <input type="number" id="addPrice" min="0" step="1" class="form-control" required placeholder="500" />
+          </div>
+          <div class="form-group">
+            <label>หมวดหมู่</label>
+            <select id="addCategory" class="form-control">
+              ${ADD_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>สภาพสินค้า</label>
+            <input type="text" id="addCondition" class="form-control" value="สภาพ 90%" />
+          </div>
+          <div class="form-group">
+            <label>ลิงก์รูปภาพสินค้า (URL - ไม่บังคับ)</label>
+            <input type="url" id="addImageUrl" class="form-control" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>ช่วยลดคาร์บอน (kg CO2e)</label>
+            <input type="number" id="addCarbon" min="0.1" step="0.1" class="form-control" value="1.5" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" style="background:#eee;" onclick="closeModal()">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" style="width:auto; margin-top:0;">ลงขาย (+5 pts)</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById("addTitle").value.trim();
+      const price = Number(document.getElementById("addPrice").value);
+      if (!title || isNaN(price) || price < 0) {
+        showToast("กรุณากรอกชื่อสินค้าและราคาให้ถูกต้อง");
+        return;
+      }
+
+      const carbonKg = Math.max(0.1, Number(document.getElementById("addCarbon").value) || 1.0);
+      const newProd = {
+        id: "prod-" + Date.now(),
+        title,
+        description: document.getElementById("addDesc").value.trim(),
+        price,
+        condition: document.getElementById("addCondition").value.trim() || "สภาพดี",
+        category: document.getElementById("addCategory").value,
+        imageUrl: document.getElementById("addImageUrl").value.trim(),
+        sellerId: state.user.uid,
+        sellerName: state.user.name,
+        carbonSavedKg: carbonKg,
+        status: "available",
+        buyerId: null,
+        buyerName: null,
+        createdAt: Date.now(),
+      };
+
+      state.products.unshift(newProd);
+      state.user.ecoPoints += 5;
+      saveState();
+      closeModal();
+      showToast("ลงขายสำเร็จ! คุณได้รับ +5 Eco Points 🌿");
+      renderAll();
+    }
+
+    function openProductDetail(productId) {
+      const item = state.products.find((p) => p.id === productId);
+      if (!item) return;
+
+      const isOwner = item.sellerId === state.user.uid;
+      const isLiked = state.user.wishlist.includes(item.id);
+      const ecoText = `ลดคาร์บอน ${Number(item.carbonSavedKg || 1).toFixed(1)} kg CO2e`;
+
+      openModal(`
+        <div class="modal-header">
+          <div class="modal-title">รายละเอียดสินค้า</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="thumb-box" style="height: 200px; margin-bottom: 14px; cursor: default;">
+          ${
+            item.imageUrl
+              ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" />`
+              : `<span class="thumb-placeholder" style="font-size:3.5rem;">🛍️</span>`
+          }
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <span class="eco-pill">${escapeHtml(item.category)}</span>
+          <span class="eco-pill" style="background:#f1f5f9; color:#334155;">${escapeHtml(item.condition)}</span>
+          <span class="status-pill ${item.status === "available" ? "st-completed" : "st-cancelled"}">
+            ${item.status === "available" ? "พร้อมขาย" : "ขายแล้ว"}
+          </span>
+        </div>
+        <h3 style="font-size:1.25rem; margin-bottom:4px;">${escapeHtml(item.title)}</h3>
+        <div class="card-price" style="font-size:1.45rem;">฿${Number(item.price).toLocaleString("th-TH", { maximumFractionDigits: 0 })}</div>
+        <div class="panel-card" style="background:var(--green-100); margin-top:12px; padding:12px;">
+          <strong style="color:var(--green-900);">🌱 ผลลัพธ์ความยั่งยืน (Eco Impact)</strong>
+          <div style="font-size:0.84rem; color:var(--green-800); margin-top:2px;">
+            ${escapeHtml(ecoText)} • รับ +10 Eco Points เมื่อสั่งซื้อสำเร็จ
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <strong>รายละเอียดสินค้า</strong>
+          <p style="font-size:0.88rem; color:#334155; margin-top:4px;">
+            ${escapeHtml(item.description || "ผู้ขายไม่ได้ระบุรายละเอียดเพิ่มเติม สามารถกดแชทเพื่อสอบถามสภาพสินค้าเพิ่มเติมได้")}
+          </p>
+        </div>
+        <div style="margin-top:12px; font-size:0.85rem; color:var(--muted);">
+          ผู้ขาย: <strong>${escapeHtml(item.sellerName)}</strong> • ผู้ขายยืนยันตัวตนรักษ์โลก
+        </div>
+        <div class="modal-actions" style="justify-content:space-between; flex-wrap:wrap;">
+          <button class="btn" style="background:#f1f5f9;" onclick="toggleWishlistItem('${item.id}', event); openProductDetail('${item.id}');">
+            ${isLiked ? "❤️ ถูกใจแล้ว" : "🤍 ถูกใจ"}
+          </button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${
+              isOwner
+                ? `
+                  <button class="btn btn-outline" style="width:auto; margin-top:0;" onclick="openEditProductModal('${item.id}')">✏️ แก้ไข</button>
+                  <button class="btn btn-danger" onclick="deleteProductItem('${item.id}')">🗑️ ลบสินค้า</button>
+                `
+                : item.status === "available"
+                  ? `
+                    <button class="btn btn-outline" style="width:auto; margin-top:0;" onclick="openChatForProduct('${item.id}')">💬 แชท / ต่อรอง</button>
+                    <button class="btn btn-primary" style="width:auto; margin-top:0;" onclick="openCheckoutModal('${item.id}')">ดำเนินการสั่งซื้อ</button>
+                  `
+                  : `<span style="color:var(--muted); font-size:0.85rem;">สินค้านี้ถูกขายไปแล้ว</span>`
+            }
+          </div>
+        </div>
+      `);
+    }
+
+    function openEditProductModal(productId) {
+      const item = state.products.find((p) => p.id === productId);
+      if (!item) return;
+
+      openModal(`
+        <div class="modal-header">
+          <div class="modal-title">แก้ไขข้อมูลสินค้า ✏️</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitEditProduct(event, '${item.id}')">
+          <div class="form-group">
+            <label>ชื่อสินค้า</label>
+            <input type="text" id="editTitle" class="form-control" value="${escapeHtml(item.title)}" required />
+          </div>
+          <div class="form-group">
+            <label>รายละเอียด</label>
+            <textarea id="editDesc" rows="2" class="form-control">${escapeHtml(item.description)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>ราคา (บาท)</label>
+            <input type="number" id="editPrice" min="0" class="form-control" value="${item.price}" required />
+          </div>
+          <div class="form-group">
+            <label>สภาพสินค้า</label>
+            <input type="text" id="editCondition" class="form-control" value="${escapeHtml(item.condition)}" />
+          </div>
+          <div class="form-group">
+            <label>ลิงก์รูปภาพ URL</label>
+            <input type="url" id="editImage" class="form-control" value="${escapeHtml(item.imageUrl)}" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" style="background:#eee;" onclick="openProductDetail('${item.id}')">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" style="width:auto; margin-top:0;">บันทึก</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitEditProduct(e, productId) {
+      e.preventDefault();
+      const item = state.products.find((p) => p.id === productId);
+      if (!item) return;
+
+      item.title = document.getElementById("editTitle").value.trim() || item.title;
+      item.description = document.getElementById("editDesc").value.trim();
+      item.price = Number(document.getElementById("editPrice").value) || item.price;
+      item.condition = document.getElementById("editCondition").value.trim() || item.condition;
+      item.imageUrl = document.getElementById("editImage").value.trim();
+
+      saveState();
+      closeModal();
+      showToast("อัปเดตสินค้าสำเร็จ!");
+      renderAll();
+    }
+
+    function deleteProductItem(productId) {
+      state.products = state.products.filter((p) => p.id !== productId);
+      saveState();
+      closeModal();
+      showToast("ลบรายการสินค้าเรียบร้อยแล้ว");
+      renderAll();
+    }
+
+    function openCheckoutModal(productId) {
+      const item = state.products.find((p) => p.id === productId);
+      if (!item) return;
+
+      openModal(`
+        <div class="modal-header">
+          <div class="modal-title">ชำระเงินและจัดส่ง 🛒</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="panel-card" style="background:var(--green-050); padding:12px;">
+          <strong>${escapeHtml(item.title)}</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">ผู้ขาย: ${escapeHtml(item.sellerName)} • ${escapeHtml(item.condition)}</div>
+          <div class="card-price">฿${Number(item.price).toLocaleString("th-TH", { maximumFractionDigits: 0 })}</div>
+        </div>
+        <form onsubmit="submitCheckout(event, '${item.id}')" onchange="recalcCheckoutTotal(${item.price})">
+          <div class="form-group">
+            <label>รูปแบบการจัดส่ง</label>
+            <select id="chkShipping" class="form-control">
+              <option value="standard">จัดส่งพัสดุมาตรฐาน (฿40)</option>
+              <option value="pickup">นัดรับสินค้าด้วยตนเอง (ฟรี ฿0) 🌱</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ชื่อ-นามสกุล ผู้รับ *</label>
+            <input type="text" id="chkName" class="form-control" value="${escapeHtml(state.user.name)}" required />
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์ติดต่อ *</label>
+            <input type="tel" id="chkPhone" class="form-control" value="${escapeHtml(state.user.phone)}" required />
+          </div>
+          <div class="form-group" id="chkAddressGroup">
+            <label>ที่อยู่จัดส่ง *</label>
+            <textarea id="chkAddress" rows="2" class="form-control" required>${escapeHtml(state.user.address)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>ช่องทางการชำระเงิน</label>
+            <select id="chkPayment" class="form-control">
+              <option value="PromptPay QR">PromptPay QR</option>
+              <option value="โอนผ่านบัญชีธนาคาร">โอนผ่านบัญชีธนาคาร</option>
+              <option value="เก็บเงินปลายทาง (COD)">เก็บเงินปลายทาง (COD)</option>
+            </select>
+          </div>
+          ${
+            state.user.ecoPoints > 0
+              ? `
+                <div class="form-group" style="background:var(--green-100); padding:10px 12px; border-radius:10px;">
+                  <label style="margin:0; cursor:pointer; color:var(--green-900);">
+                    <input type="checkbox" id="chkUsePoints" />
+                    ใช้ Eco Points ลดราคา (มี ${state.user.ecoPoints} pts • 1 pt = ลด 1 บาท)
+                  </label>
+                </div>
+              `
+              : ""
+          }
+          <div class="panel-card" style="padding:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
+              <span>ราคาสินค้า</span>
+              <span>฿${item.price.toFixed(0)}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-top:4px;">
+              <span>ค่าจัดส่ง</span>
+              <span id="chkFeeLabel">฿40</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-top:4px; color:var(--green-800);">
+              <span>ส่วนลด Eco Points</span>
+              <span id="chkDiscountLabel">-฿0</span>
+            </div>
+            <hr style="margin:8px 0; border:none; border-top:1px solid var(--border);" />
+            <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:800; color:var(--green-900);">
+              <span>ยอดชำระสุทธิ</span>
+              <span id="chkTotalLabel">฿${(item.price + 40).toFixed(0)}</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" style="background:#eee;" onclick="closeModal()">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" style="width:auto; margin-top:0;">ยืนยันการสั่งซื้อ</button>
+          </div>
+        </form>
+      `);
+      recalcCheckoutTotal(item.price);
+    }
+
+    function recalcCheckoutTotal(productPrice) {
+      const shipOpt = document.getElementById("chkShipping")?.value || "standard";
+      const addrGroup = document.getElementById("chkAddressGroup");
+      const addrInput = document.getElementById("chkAddress");
+      if (addrGroup && addrInput) {
+        const isPickup = shipOpt === "pickup";
+        addrGroup.style.display = isPickup ? "none" : "block";
+        addrInput.required = !isPickup;
+      }
+
+      const fee = shipOpt === "standard" ? 40 : 0;
+      const usePts = document.getElementById("chkUsePoints")?.checked || false;
+      const maxAllowed = Math.floor(productPrice + fee);
+      const redeemed = usePts ? Math.min(state.user.ecoPoints, maxAllowed) : 0;
+      const total = Math.max(0, productPrice + fee - redeemed);
+
+      if (document.getElementById("chkFeeLabel")) {
+        document.getElementById("chkFeeLabel").textContent = `฿${fee}`;
+        document.getElementById("chkDiscountLabel").textContent = `-฿${redeemed}`;
+        document.getElementById("chkTotalLabel").textContent = `฿${total.toFixed(0)}`;
+      }
+      return { fee, redeemed, total, shipOpt };
+    }
+
+    function submitCheckout(e, productId) {
+      e.preventDefault();
+      const item = state.products.find((p) => p.id === productId);
+      if (!item || item.status !== "available") return;
+
+      const { fee, redeemed, total, shipOpt } = recalcCheckoutTotal(item.price);
+      const buyerName = document.getElementById("chkName").value.trim();
+      const phone = document.getElementById("chkPhone").value.trim();
+      const address =
+        shipOpt === "pickup"
+          ? "นัดรับสินค้าด้วยตนเอง (Self Pick-up)"
+          : document.getElementById("chkAddress").value.trim();
+      const paymentMethod = document.getElementById("chkPayment").value;
+
+      item.status = "sold";
+      item.buyerId = state.user.uid;
+      item.buyerName = buyerName;
+
+      state.user.ecoPoints = Math.max(0, state.user.ecoPoints - redeemed + 10);
+      state.user.totalCarbonSaved = Number(state.user.totalCarbonSaved || 0) + Number(item.carbonSavedKg || 1);
+
+      state.orders.unshift({
+        id: "ord-" + Date.now(),
+        productId: item.id,
+        productTitle: item.title,
+        price: item.price,
+        shippingFee: fee,
+        totalAmount: total,
+        carbonSavedKg: item.carbonSavedKg,
+        buyerId: state.user.uid,
+        buyerName,
+        sellerId: item.sellerId,
+        sellerName: item.sellerName,
+        shippingAddress: address,
+        phone,
+        paymentMethod,
+        status: "pending_shipment",
+        trackingNumber: "",
+        createdAt: Date.now(),
+      });
+
+      saveState();
+      closeModal();
+      showToast(`สั่งซื้อสำเร็จ! รับ +10 Eco Points และลดคาร์บอน ${Number(item.carbonSavedKg).toFixed(1)} kg CO2e 🎉`);
+      switchTab(2);
+    }
+
+    function openChatForProduct(productId) {
+      const item = state.products.find((p) => p.id === productId);
+      if (!item) return;
+
+      const roomId = `${item.id}_${state.user.uid}`;
+      let room = state.chats.find((c) => c.id === roomId);
+      if (!room) {
+        room = {
+          id: roomId,
+          productId: item.id,
+          productTitle: item.title,
+          productPrice: item.price,
+          otherUserName: item.sellerName,
+          lastMessage: `เริ่มต้นสอบถามเกี่ยวกับ ${item.title}`,
+          messages: [
+            {
+              sender: "other",
+              text: `สวัสดีครับ สอบถามเรื่อง "${item.title}" ได้เลยครับ`,
+              offerPrice: null,
+            },
+          ],
+        };
+        state.chats.unshift(room);
+        saveState();
+      }
+      openChatRoomModal(room.id);
+    }
+
+    function openChatRoomModal(roomId) {
+      const room = state.chats.find((c) => c.id === roomId);
+      if (!room) return;
+
+      const suggestedOffer = Math.max(1, Math.round(room.productPrice * 0.9));
+
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <div class="modal-title">${escapeHtml(room.otherUserName)}</div>
+            <div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(room.productTitle)} (฿${room.productPrice})</div>
+          </div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="chat-box" id="chatMessagesBox">
+          ${room.messages
+            .map(
+              (m) => `
+                <div class="msg-bubble ${m.sender === "me" ? "msg-me" : "msg-other"}">
+                  ${m.offerPrice != null ? `<div class="offer-tag">🤝 เสนอราคา: ฿${Number(m.offerPrice).toLocaleString("th-TH")}</div><br/>` : ""}
+                  ${escapeHtml(m.text)}
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px; align-items:center;">
+          <input type="number" id="offerPriceInput" class="form-control" style="width:130px; padding:6px 10px;" value="${suggestedOffer}" min="1" />
+          <button type="button" class="btn btn-outline" style="width:auto; margin-top:0; padding:6px 12px;" onclick="sendChatMessage('${room.id}', true)">
+            🤝 ต่อรองราคา
+          </button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chatTextInput" class="form-control" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter'){event.preventDefault(); sendChatMessage('${room.id}', false);}" />
+          <button type="button" class="btn btn-primary" style="width:auto; margin-top:0;" onclick="sendChatMessage('${room.id}', false)">ส่ง</button>
+        </div>
+      `);
+
+      const box = document.getElementById("chatMessagesBox");
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChatMessage(roomId, isOffer) {
+      const room = state.chats.find((c) => c.id === roomId);
+      if (!room) return;
+
+      const textEl = document.getElementById("chatTextInput");
+      const offerEl = document.getElementById("offerPriceInput");
+      const text = (textEl?.value || "").trim();
+      const offerPrice = isOffer ? Number(offerEl?.value) : null;
+
+      if (!text && (!isOffer || !offerPrice || offerPrice <= 0)) return;
+
+      const finalText = text || "ขอเสนอราคานี้ครับ/ค่ะ";
+      room.messages.push({
+        sender: "me",
+        text: finalText,
+        offerPrice: isOffer ? offerPrice : null,
+      });
+      room.lastMessage = isOffer
+        ? `เสนอราคา ฿${Number(offerPrice).toLocaleString("th-TH")}: ${finalText}`
+        : finalText;
+
+      if (textEl) textEl.value = "";
+      saveState();
+      openChatRoomModal(roomId);
+      renderChatList();
+    }
+
+    function renderChatList() {
+      const container = document.getElementById("chatRoomsContainer");
+      if (state.chats.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:3rem;">💬</div>
+            <p style="margin-top:8px; font-weight:600;">ยังไม่มีประวัติการแชท<br/>กดปุ่ม "แชท / ต่อรอง" ในหน้าสินค้าเพื่อเริ่มพูดคุย</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.chats
+        .map(
+          (room) => `
+            <div class="panel-card" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="openChatRoomModal('${room.id}')">
+              <div>
+                <div style="font-weight:700; font-size:0.95rem;">${escapeHtml(room.otherUserName)} • ${escapeHtml(room.productTitle)}</div>
+                <div style="font-size:0.84rem; color:var(--muted); margin-top:3px;">${escapeHtml(room.lastMessage)}</div>
+              </div>
+              <span style="color:var(--green-800); font-weight:700;">›</span>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function switchOrderRole(role) {
+      orderRole = role;
+      document.getElementById("orderTabBuyer").classList.toggle("active", role === "buyer");
+      document.getElementById("orderTabSeller").classList.toggle("active", role === "seller");
+      renderOrders();
+    }
+
+    function statusLabel(st) {
+      if (st === "pending_shipment") return "รอผู้ขายจัดส่ง";
+      if (st === "shipped") return "อยู่ระหว่างจัดส่ง";
+      if (st === "completed") return "สำเร็จแล้ว";
+      if (st === "cancelled") return "ยกเลิกแล้ว";
+      return st;
+    }
+
+    function renderOrders() {
+      const container = document.getElementById("ordersContainer");
+      const filtered = state.orders.filter((o) =>
+        orderRole === "seller" ? o.sellerId === state.user.uid : o.buyerId === state.user.uid
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:3rem;">📦</div>
+            <p style="margin-top:8px; font-weight:600;">
+              ${orderRole === "seller" ? "ยังไม่มีรายการคำสั่งซื้อจากลูกค้า" : "คุณยังไม่มีประวัติการสั่งซื้อ"}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (o) => `
+            <div class="panel-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-size:1rem;">${escapeHtml(o.productTitle)}</strong>
+                <span class="status-pill st-${o.status}">${statusLabel(o.status)}</span>
+              </div>
+              <div style="font-size:0.84rem; margin-top:8px;">
+                ${
+                  orderRole === "seller"
+                    ? `ผู้ซื้อ: ${escapeHtml(o.buyerName)} (${escapeHtml(o.phone)})`
+                    : `ผู้ขาย: ${escapeHtml(o.sellerName)}`
+                }
+              </div>
+              <div style="font-size:0.8rem; color:var(--muted);">ที่อยู่จัดส่ง: ${escapeHtml(o.shippingAddress)}</div>
+              <div style="font-size:0.85rem; font-weight:600; margin-top:4px;">
+                ชำระเงิน: ${escapeHtml(o.paymentMethod)} • ยอดสุทธิ ฿${Number(o.totalAmount).toLocaleString("th-TH", { maximumFractionDigits: 0 })}
+              </div>
+              ${
+                o.trackingNumber
+                  ? `<div style="font-size:0.84rem; color:var(--green-900); font-weight:700; margin-top:4px;">เลขพัสดุ: ${escapeHtml(o.trackingNumber)}</div>`
+                  : ""
+              }
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                ${
+                  orderRole === "seller" && o.status === "pending_shipment"
+                    ? `<button class="btn btn-primary" style="width:auto; margin-top:0;" onclick="shipOrder('${o.id}')">📦 แจ้งเลขพัสดุ / จัดส่ง</button>`
+                    : ""
+                }
+                ${
+                  orderRole === "buyer" && o.status === "pending_shipment"
+                    ? `<button class="btn" style="background:#ffebee; color:var(--red);" onclick="cancelOrderItem('${o.id}')">ยกเลิกคำสั่งซื้อ</button>`
+                    : ""
+                }
+                ${
+                  orderRole === "buyer" && o.status === "shipped"
+                    ? `<button class="btn btn-primary" style="width:auto; margin-top:0;" onclick="completeOrderItem('${o.id}')">✓ ยืนยันได้รับสินค้าแล้ว</button>`
+                    : ""
+                }
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function shipOrder(orderId) {
+      const o = state.orders.find((item) => item.id === orderId);
+      if (!o) return;
+      const track = prompt("กรอกเลขพัสดุ (Tracking Number):", o.trackingNumber || "TH123456789");
+      if (track === null) return;
+      o.status = "shipped";
+      o.trackingNumber = track.trim();
+      saveState();
+      showToast("อัปเดตสถานะจัดส่งเรียบร้อยแล้ว");
+      renderOrders();
+    }
+
+    function completeOrderItem(orderId) {
+      const o = state.orders.find((item) => item.id === orderId);
+      if (!o) return;
+      o.status = "completed";
+      saveState();
+      showToast("ยืนยันรับสินค้าสำเร็จ 🌱");
+      renderOrders();
+    }
+
+    function cancelOrderItem(orderId) {
+      const o = state.orders.find((item) => item.id === orderId);
+      if (!o) return;
+      o.status = "cancelled";
+      const prod = state.products.find((p) => p.id === o.productId);
+      if (prod) {
+        prod.status = "available";
+        prod.buyerId = null;
+        prod.buyerName = null;
+      }
+      saveState();
+      showToast("ยกเลิกคำสั่งซื้อและนำสินค้ากลับขึ้นวางขายแล้ว");
+      renderAll();
+    }
+
+    function renderProfile() {
+      const myProducts = state.products.filter((p) => p.sellerId === state.user.uid);
+      const container = document.getElementById("profileContainer");
+
+      container.innerHTML = `
+        <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:56px; height:56px; border-radius:50%; background:var(--green-200); display:flex; align-items:center; justify-content:center; font-size:1.7rem;">🌿</div>
+            <div>
+              <div style="font-size:1.05rem; font-weight:800;">${escapeHtml(state.user.name)}</div>
+              <div style="font-size:0.84rem; color:var(--muted);">${escapeHtml(state.user.email)}</div>
+              ${state.user.phone ? `<div style="font-size:0.8rem;">โทร: ${escapeHtml(state.user.phone)}</div>` : ""}
+              ${state.user.address ? `<div style="font-size:0.78rem; color:var(--muted);">ที่อยู่: ${escapeHtml(state.user.address)}</div>` : ""}
+            </div>
+          </div>
+          <button class="btn btn-outline" style="width:auto; margin-top:0;" onclick="openEditProfileModal()">✏️ แก้ไข</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="panel-card" style="margin-bottom:0;">
+            <div style="font-size:1.4rem;">★</div>
+            <div style="font-size:0.8rem; color:var(--muted);">Eco Points สะสม</div>
+            <div style="font-size:1.35rem; font-weight:800; color:var(--green-900);">${state.user.ecoPoints} pts</div>
+            <div style="font-size:0.75rem; color:var(--green-800);">ใช้เป็นส่วนลดซื้อสินค้าได้</div>
+          </div>
+          <div class="panel-card" style="margin-bottom:0;">
+            <div style="font-size:1.4rem;">☁️</div>
+            <div style="font-size:0.8rem; color:var(--muted);">ลดคาร์บอนรวม</div>
+            <div style="font-size:1.35rem; font-weight:800; color:var(--green-900);">${Number(state.user.totalCarbonSaved || 0).toFixed(1)} kg</div>
+            <div style="font-size:0.75rem; color:var(--green-800);">CO2e ที่ช่วยโลกไว้</div>
+          </div>
+        </div>
+
+        <h3 style="color:var(--green-900); margin-bottom:10px; font-size:1.02rem;">สินค้าที่ฉันลงขาย</h3>
+        ${
+          myProducts.length === 0
+            ? `<div class="panel-card" style="text-align:center;">คุณยังไม่ได้ลงขายสินค้า กดปุ่ม + ลงขายของมือสองเพื่อเริ่มต้น</div>`
+            : myProducts
+                .map((item) => {
+                  const isSold = item.status === "sold";
+                  return `
+                    <div class="panel-card" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="openProductDetail('${item.id}')">
+                      <div>
+                        <div style="font-weight:700;">${escapeHtml(item.title)}</div>
+                        <div style="font-size:0.82rem; color:var(--muted);">
+                          ฿${Number(item.price).toLocaleString("th-TH", { maximumFractionDigits: 0 })} • ${isSold ? `ขายแล้วให้ ${escapeHtml(item.buyerName || "ลูกค้า")}` : "กำลังวางขาย"}
+                        </div>
+                      </div>
+                      <span style="color:var(--green-800); font-weight:700;">›</span>
+                    </div>
+                  `;
+                })
+                .join("")
+        }
+
+        <div style="margin-top:18px; text-align:right;">
+          <button class="btn" style="background:#e2e8f0; color:#334155;" onclick="resetDemoData()">↻ คืนค่าข้อมูลตัวอย่าง</button>
+        </div>
+      `;
+    }
+
+    function openEditProfileModal() {
+      openModal(`
+        <div class="modal-header">
+          <div class="modal-title">แก้ไขข้อมูลส่วนตัวและที่อยู่</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitEditProfile(event)">
+          <div class="form-group">
+            <label>ชื่อแสดงผล</label>
+            <input type="text" id="profName" class="form-control" value="${escapeHtml(state.user.name)}" required />
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์</label>
+            <input type="tel" id="profPhone" class="form-control" value="${escapeHtml(state.user.phone)}" />
+          </div>
+          <div class="form-group">
+            <label>ที่อยู่จัดส่งเริ่มต้น</label>
+            <textarea id="profAddress" rows="2" class="form-control">${escapeHtml(state.user.address)}</textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" style="background:#eee;" onclick="closeModal()">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" style="width:auto; margin-top:0;">บันทึก</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitEditProfile(e) {
+      e.preventDefault();
+      state.user.name = document.getElementById("profName").value.trim() || state.user.name;
+      state.user.phone = document.getElementById("profPhone").value.trim();
+      state.user.address = document.getElementById("profAddress").value.trim();
+      saveState();
+      closeModal();
+      showToast("บันทึกข้อมูลส่วนตัวเรียบร้อยแล้ว");
+      renderAll();
+    }
+
+    function renderAll() {
+      renderMarket();
+      renderChatList();
+      renderOrders();
+      renderProfile();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
